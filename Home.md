@@ -1,4 +1,5 @@
 
+
  This is a beginner-level PowerShell script that demonstrates how to explore folders and files on a Windows system using the Get-ChildItem cmdlet.
  1. Let's you specify a path to a directory.
  2. Retrieves and lists all files and folders within that directory.
@@ -12,9 +13,6 @@ Expected Output
 
 <img width="677" height="336" alt="image" src="https://github.com/user-attachments/assets/0d048dd8-e0ac-4b0f-b71c-5d044e796360" />
 <br>Example output
-
-### The Get-ChildItem command explained :
-Get-ChildItem lists the child items (files, folders, and provider items) at a specified location (defaults to the current directory) and returns FileInfo/DirectoryInfo (or provider-specific) objects you can pipe to other cmdlets.
 
 * Common parameters: -Path, -Recurse, -Filter, -Include, -Exclude, -File, -Directory, -Hidden, -Force
 * Aliases: gci, ls, dir
