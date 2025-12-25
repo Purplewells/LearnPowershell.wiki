@@ -34,23 +34,20 @@ Get-ChildItem HKLM:\Software
 ```
 
 # Get-ChildItem — Common parameters (concise definitions + one-line examples)
-### -Path: Specifies one or more locations to list (defaults to the current directory).
+* -Path: Specifies one or more locations to list (defaults to the current directory).
 ```
 Example: Get-ChildItem -Path C:\Temp
-
 ```
-#### -Recurse: Recursively lists items in the specified location and all child folders.
+### -Recurse: Recursively lists items in the specified location and all child folders.
 ```
 Example: Get-ChildItem -Path C:\Temp -Recurse
 ```
-#### -Filter: Provider-level filter (usually more efficient than -Include); supports wildcards.
+### -Filter: Provider-level filter (usually more efficient than -Include); supports wildcards.
 ```
 Example: Get-ChildItem -Path C:\Temp -Filter *.txt
 ```
-
-#### -Include: Include only items that match these patterns (works when contents are enumerated).
-```
-Example: Get-ChildItem -Path C:\Temp\* -Include *.log
+### -Include: Include only items that match these patterns (works when contents are enumerated).
+```Example: Get-ChildItem -Path C:\Temp\* -Include *.log
 ```
 
 ##### -Exclude: Exclude items that match these patterns from results.
