@@ -6,35 +6,36 @@
  4. Useful for understanding the structure and contents of a specified folder.
 
 #### The Get-ChildItem command explained :
-Get-ChildItem lists the child items (files, folders, and provider items) at a specified location (defaults to the current directory) and returns FileInfo/DirectoryInfo (or provider-specific) objects you can pipe to other cmdlets
+The Get-ChildItem lists the child items (files, folders, and provider items) at a specified location. In the case where no folder or file is not specified the cmdlet uses the current directory as its default value and returns FileInfo/DirectoryInfo (or provider-specific) objects you can pipe to other cmdlets.
 
 ```powershell
-Get-ChildItem -Path "C:\Users\adub\Downloads\Process Migration Planning\dtsExpeditors"
+   Get-ChildItem -Path "C:\Users\adub\Downloads\Process Migration Planning\dtsExpeditors"
 ```
 
 <img width="677" height="336" alt="image" src="https://github.com/user-attachments/assets/0d048dd8-e0ac-4b0f-b71c-5d044e796360" />
 <br>Example output
 
-* Common parameters: -Path, -Recurse, -Filter, -Include, -Exclude, -File, -Directory, -Hidden, -Force
-* Aliases: gci, ls, dir
+* **Common parameters:** -Path, -Recurse, -Filter, -Include, -Exclude, -File, -Directory, -Hidden, -Force
+* **Aliases:** gci, ls, dir
 * Works with other PowerShell providers (e.g., registry: HKLM:\)
 
 Instruction 👍 
--- Type each of the commands provided below into a Powershell IDE
+-- Type each of the commands provided below into a PowerShell IDE
 -- Execute the following command individually
--- Observe each individual behaviour 
--- Try to understand the each output 
+-- Observe each behaviour 
+-- Try to understand each output 
 
 ```
-Get-ChildItem
-Get-ChildItem -Path C:\Temp -Recurse -File -Filter *.txt
-Get-ChildItem -Path . -Directory
-Get-ChildItem HKLM:\Software
+ Get-ChildItem
+ Get-ChildItem -Path C:\Temp -Recurse -File -Filter *.txt
+ Get-ChildItem -Path. -Directory
+ Get-ChildItem HKLM:\Software
 ```
 
-### Get-ChildItem — Common parameters (concise definitions + one-line examples)
+## Get-ChildItem — Common parameters
 * -Path: Specifies one or more locations to list (defaults to the current directory).
 ```
+-**Path**: Specifies one or more locations to list (defaults to the current directory).
 Example: Get-ChildItem -Path C:\Temp
 ```
 ### -Recurse: Recursively lists items in the specified location and all child folders.
