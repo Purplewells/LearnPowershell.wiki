@@ -26,7 +26,7 @@ Get-ChildItem -Path .\FileStorage
 ```
 <img width="1009" height="442" alt="image" src="https://github.com/user-attachments/assets/eef4a8c3-97db-4a5f-a982-237d54f0da44" />
 
-## 002 - Select specific file patterns
+## 002 - Specific file pattern selection
 ```
 Get-ChildItem -Path .\FileStorage -Filter *.pdf
 ```
