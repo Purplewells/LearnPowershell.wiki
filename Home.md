@@ -5,7 +5,7 @@
  3. Displays the output in the console for user review.
  4. Useful for understanding the structure and contents of a specified folder.
 
-#### The Get-ChildItem command explained :
+# The Get-ChildItem command explained :
 The Get-ChildItem lists the child items (files, folders, and provider items) at a specified location. If no folder or file is specified, the cmdlet uses the current directory as the default value. It returns FileInfo/DirectoryInfo (or provider-specific) objects that you can pipe to other cmdlets.
 
 ```
