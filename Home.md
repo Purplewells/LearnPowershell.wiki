@@ -19,13 +19,9 @@ A list of sample files found in the current directory.
 
 ```powershell
    Get-ChildItem -Path "C:\Users\adub\Downloads\Process Migration Planning\dtsExpeditors"
-Get-ChildItem -Path .\FileStorage
+   Get-ChildItem -Path .\FileStorage
 ```
 <img width="1007" height="507" alt="image" src="https://github.com/user-attachments/assets/36d403cb-8136-479d-8d55-08bc9928a80e" />
-
-<img width="677" height="336" alt="image" src="https://github.com/user-attachments/assets/0d048dd8-e0ac-4b0f-b71c-5d044e796360" />
-
-
 Below are listed common parameters that can be used in conjunction with the GetChildItem cmdlet:
 * **Common parameters:** -Path, -Recurse, -Filter, -Include, -Exclude, -File, -Directory, -Hidden, -Force
 * **Aliases:** gci, ls, dir
@@ -43,8 +39,7 @@ Instruction 👍
  Get-ChildItem -Path. -Directory
  Get-ChildItem HKLM:\Software
 ```
-
-## Get-ChildItem Common parameters
+# Get-ChildItem Common parameters
 -Path: Specifies one or more locations to list (defaults to the current directory).
 ```
 Example: Get-ChildItem -Path C:\Temp
