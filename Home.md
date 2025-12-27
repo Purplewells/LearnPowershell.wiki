@@ -46,7 +46,7 @@ Example: Get-ChildItem -Path C:\Temp -Recurse
 ```
 Example: Get-ChildItem -Path C:\Temp -Filter *.txt
 ```
-**-Include**: Include only items that match these patterns (works when contents are enumerated).
+**-Include**: Include only items that match these patterns (this works when the contents are enumerated).
 ```Example: Get-ChildItem -Path C:\Temp\* -Include *.log
 ```
 
@@ -67,9 +67,9 @@ Example: Get-ChildItem -Path C:\Temp -File
 ```
  Example: Get-ChildItem -Path C:\Temp -Hidden
 ```
-#### -Force: Include hidden/system items and normally hidden provider items (does not bypass ACLs).
+-Force: Include hidden/system items and usually hidden provider items (does not bypass ACLs).
 ```
 Example: Get-ChildItem -Path C:\Temp -Recurse -Force
 ```
-## Aliases: gci, ls, dir
+Aliases: gci, ls, dir
 *  Provider note: `Get-ChildItem` works with other providers (e.g., registry). Example: Get-ChildItem HKLM:\HARDWARE
