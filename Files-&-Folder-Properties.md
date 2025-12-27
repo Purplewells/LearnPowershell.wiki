@@ -19,14 +19,14 @@ Get-ChildItem
 ```
 <img width="669" height="183" alt="image" src="https://github.com/user-attachments/assets/9b87b724-99fa-4487-a366-3bcc8c234074" />
 
-## List files in current folder
+## 001 - List files in current folder
 Let's list all the directories and files in the current directory. The results in this execution are more granular in the output.
 ```
 Get-ChildItem -Path .\FileStorage
 ```
 <img width="1009" height="442" alt="image" src="https://github.com/user-attachments/assets/eef4a8c3-97db-4a5f-a982-237d54f0da44" />
 
-## Select only pdf files
+## 002 - Select specific file patterns
 ```
 Get-ChildItem -Path .\FileStorage -Filter *.pdf
 ```
@@ -34,3 +34,9 @@ Get-ChildItem -Path .\FileStorage -Filter *.pdf
 Get-ChildItem: Lists files and folders in a directory.
 * -Path .\FileStorage: Looks inside the [FileStorage] folder in the current directory.
 * -Filter *.pdf: Only returns files with a .pdf
+Other applicable usage scenarios
+```
+Get-ChildItem -Path .\FileStorage -Filter *.csv
+```
+In this instance, we are only interested in files with the .csv extension that exist in the .\FileStorage folder specified 
+<img width="763" height="203" alt="image" src="https://github.com/user-attachments/assets/4d3b6823-b728-4560-8acb-922cb8513ca1" />
