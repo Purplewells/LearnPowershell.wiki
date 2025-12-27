@@ -8,12 +8,23 @@
 #### The Get-ChildItem command explained :
 The Get-ChildItem lists the child items (files, folders, and provider items) at a specified location. If no folder or file is specified, the cmdlet uses the current directory as the default value. It returns FileInfo/DirectoryInfo (or provider-specific) objects that you can pipe to other cmdlets.
 
+```
+GetChildItem
+```
+<img width="619" height="246" alt="image" src="https://github.com/user-attachments/assets/3ed6bb30-41ae-47cb-a887-42afd338aebc" />
+
+A list of sample files found in the current directory.
+#Let's list all the directories and files in the current directory
+
+
 ```powershell
    Get-ChildItem -Path "C:\Users\adub\Downloads\Process Migration Planning\dtsExpeditors"
+Get-ChildItem -Path .\FileStorage
 ```
+<img width="1007" height="507" alt="image" src="https://github.com/user-attachments/assets/36d403cb-8136-479d-8d55-08bc9928a80e" />
 
 <img width="677" height="336" alt="image" src="https://github.com/user-attachments/assets/0d048dd8-e0ac-4b0f-b71c-5d044e796360" />
-<br>Example output
+
 
 Below are listed common parameters that can be used in conjunction with the GetChildItem cmdlet:
 * **Common parameters:** -Path, -Recurse, -Filter, -Include, -Exclude, -File, -Directory, -Hidden, -Force
@@ -33,13 +44,13 @@ Instruction 👍
  Get-ChildItem HKLM:\Software
 ```
 
-## Get-ChildItem — Common parameters
+## Get-ChildItem Common parameters
 -Path: Specifies one or more locations to list (defaults to the current directory).
 ```
 Example: Get-ChildItem -Path C:\Temp
 ```
 The **-Recurse** enumeration operator recursively lists items at the specified location and all child folders, as shown below. Could you type the command into a PowerShell-friendly IDed and observe the output?
-```Powershell
+```PowerShell
 Example: Get-ChildItem -Path C:\Temp -Recurse
 ```
 **-Filter**: Provider-level filter (usually more efficient than -Include) with support for wildcards.
