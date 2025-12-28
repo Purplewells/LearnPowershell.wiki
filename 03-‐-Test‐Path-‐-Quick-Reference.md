@@ -1,5 +1,3 @@
-# Test-Path Quick Reference
-
 This lesson provides you with  a concise reference for the PowerShell `Test-Path` cmdlet and its parameter options.
 
 ## Synopsis
