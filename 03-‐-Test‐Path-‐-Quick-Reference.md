@@ -5,8 +5,6 @@ This lesson provides you with  a concise reference for the PowerShell `Test-Path
 ## Synopsis
 `Test-Path` verifies whether a path (file, directory, registry key, etc.) exists. It works across PowerShell providers (FileSystem, Registry, Certificate, etc.) and returns a boolean value (`True` / `False`).
 
----
-
 ## Parameters and Usage
 
 - `-Path` (string[])
@@ -40,8 +38,6 @@ This lesson provides you with  a concise reference for the PowerShell `Test-Path
 
 - Common parameters
   - Standard common parameters apply (e.g., `-Verbose`, `-ErrorAction`, `-ErrorVariable`).
-
----
 
 ## Examples
 
