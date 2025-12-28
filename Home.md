@@ -22,15 +22,17 @@ A list of sample files found in the current directory.
    Get-ChildItem -Path .\FileStorage
 ```
 <img width="1007" height="507" alt="image" src="https://github.com/user-attachments/assets/36d403cb-8136-479d-8d55-08bc9928a80e" />
-Below are listed common parameters that can be used in conjunction with the GetChildItem cmdlet:
-* **Common parameters:** -Path, -Recurse, -Filter, -Include, -Exclude, -File, -Directory, -Hidden, -Force
-* **Aliases:** gci, ls, dir
-* These parameters also work with other PowerShell providers (e.g., registry: HKLM:\)
 
-Instruction 👍 
--- Type each of the commands provided below into a PowerShell IDE
--- Execute the following command individually
--- Observe each behaviour 
+Below are listed common parameters that can be used in conjunction with the GetChildItem cmdlet:
+- **Common parameters**: -Path, -Recurse, -Filter, -Include, -Exclude, -File, -Directory, -Hidden, -Force
+- **Aliases**: gci, ls, dir
+- These parameters also work with other PowerShell providers (e.g., registry: HKLM:\)
+
+Instruction 👍
+ 
+- Type each of the commands provided below into a PowerShell IDE
+- Execute the following command individually
+- Observe each behaviour 
 -- Try to understand each output 
 
 ```
