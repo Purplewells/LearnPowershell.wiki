@@ -35,8 +35,8 @@ $zipPath = "$dest\Archive_$timestamp.zip"
 Compress-Archive -Path "$source\*" -DestinationPath $zipPath
 ```
 
-## Practical Exercise
-#### 001 - Assignment: The Telleion Data Pipeline
+# Practical Exercise
+## 001 Challenge - The Telleion Data Pipeline
 Scenario: You have been tasked with automating a nightly data cleanup. The "Source" folder receives raw logs and CSV reports. You must create a script that organises these files, moves them to the "Destination" for the next application to pick up, and creates a backup.
 
 ### Guideline
@@ -52,3 +52,27 @@ Scenario: You have been tasked with automating a nightly data cleanup. The "Sour
 with today's date (e.g., Backup_2025-12-29.zip).
 * Step C: Transfer – Move the original .csv and .log files from the Source to the Destination.
 * Step D: Verification – List the files in the Source one last time to confirm it is now empty.
+
+## 002 Challenge - The "Clinical Lab Reconciler"
+Scenario: The Akosombo's hospital’s Lab Information System (LIS) drops patient results into a source folder as .csv files. However, the system sometimes drops "Empty" files (0 KB) due to network glitches, or "Old" files that have already been processed.
+
+Your Objective: Build a robust PowerShell "Reconciler" that ensures only valid, non-empty, recent data reaches the clinical team in the Destination.
+
+### The Technical Requirements
+The "Architecture" Fallback
+Ensure your script uses the standard $source and $dest paths but includes a health check: If the source network path is unreachable, the script must stop and display a "Critical: Pharmacy Network Offline" error in red.
+
+2. The "Quality Gate" (Filtering)
+Modify your file listing logic. A file is only "Valid" if it meets these three criteria:
+* Extension: Must be .csv.
+* Integrity: Must be greater than 0 KB (no empty files)
+* Freshness: Must have been created within the last 24 hours.
+
+3. The "Chain of Custody" (Logging)
+* In healthcare, we need an audit trail.
+* Before moving anything, create a text file in the Destination called reconciliation_log.txt.
+* Inside that log, append a line for every file moved: [Timestamp] - MOVED: [FileName] - SIZE: [KB].
+
+4. The "Safe Handoff"
+* Move only the "Valid" files to the Destination.
+* Discard (Delete) any files that are 0 KB (these are considered "Corrupt Heartbeats").
