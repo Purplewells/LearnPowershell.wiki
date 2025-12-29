@@ -7,7 +7,7 @@ To demonstrate these operations practically, I have adapted the PowerShell scrip
 | **Sync** | Matches the destination to the source (adds new, updates changed). | Mirroring folders or keeping environments aligned. |
 | **Archive** | Compresses files from the source into a `.zip` in the destination. | Long-term storage of old logs/data. |
 
-### Copy Operation
+### 04-001 Copy Operation
 
 Use this when you need to process data in the destination without removing the original source file.
 The following code snippet will Copy all .csv files from Source to Destination
@@ -17,7 +17,7 @@ $source = "\\InhouseApps\LIVE\Agilence\Ben\Source"
 $dest = "\\InhouseApps\LIVE\Agilence\Ben\Destination"
 Copy-Item -Path "$source\*.csv" -Destination $dest -Force
 ```
-### Move Operation
+### 04-002 Move Operation
 The move command is ideal for a processing queue ( alot of files). Once a file is moved to the destination, the source folder is empty, preventing the same file from being processed twice.
 ```
 # Move all .log files. This effectively "cleans" the source folder.
@@ -25,7 +25,7 @@ Move-Item -Path "$source\*.log" -Destination $dest -ErrorAction SilentlyContinue
 ```
 * Assignment : Check the reason for usage of ArrorAction, SilentContinue in the above script
 
-### Archive Operation
+### 04-003 Archive Operation
 If the destination is for long-term storage, zipping the files saves significant network space and makes transferring the "bundle" faster later.
 ```
 $timestamp = Get-Date -Format "yyyy-MM-dd"
@@ -35,7 +35,7 @@ $zipPath = "$dest\Archive_$timestamp.zip"
 Compress-Archive -Path "$source\*" -DestinationPath $zipPath
 ```
 
-### Practical Exercise
+## Practical Exercise
 #### 001 - Assignment: The Telleion Data Pipeline
 Scenario: You have been tasked with automating a nightly data cleanup. The "Source" folder receives raw logs and CSV reports. You must create a script that organises these files, moves them to the "Destination" for the next application to pick up, and creates a backup.
 
