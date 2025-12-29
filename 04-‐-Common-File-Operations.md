@@ -56,7 +56,9 @@ with today's date (e.g., Backup_2025-12-29.zip).
 ## 002 Challenge - The "Clinical Lab Reconciler"
 Scenario: The Akosombo's hospital’s Lab Information System (LIS) drops patient results into a source folder as .csv files. However, the system sometimes drops "Empty" files (0 KB) due to network glitches, or "Old" files that have already been processed.
 
-Your Objective: Build a robust PowerShell "Reconciler" that ensures only valid, non-empty, recent data reaches the clinical team in the Destination.
+### Your Objective: 
+
+Build a robust PowerShell "Reconciler" that ensures only valid, non-empty, recent data reaches the clinical team in the Destination.
 
 ### The Technical Requirements and Guidelines
 ##### 1. The "Architecture" Fallback
@@ -81,5 +83,25 @@ Modify your file listing logic. A file is only "Valid" if it meets these three c
 
 The clue
 "In data quality, we trust no one. We verify the path, we verify the size, and we record the action. A successful script isn't one that just works; it's one that tells you exactly why it didn't work when things go wrong."
+
+## Sketching a solution
+
+**Advice** : Whenever you are given a problem to solve, make an effort to sketch or have a mental picture of the potential solution you've thought about. This is a discipline that allows you to be methodical in your approach while putting your thoughts together solve the problem. Having a sketch provides an opportunity to revisit your design decisions pictorially and use it as a communication tool with counterparts or team members. You could use any form of sketching eg pen and paper or any available digital tools.
+
+```mermaid
+flowchart TD
+    A[Start Script] --> B[Initialize Paths<br/>Source, Destination and <br/> Log File]
+
+    B --> C{Source Path Exists?}
+    C -- No --> D[CRITICAL Error<br/>Write-Host Red<br/>Terminate Script]
+    C -- Yes --> E[Define Yesterday<br/>Now - 1 Day]
+    E --> F[Get CSV Files from Source]
+    F --> G{For Each File}
+    G --> H[Capture Timestamp]
+    H --> I{Is File Size > 0?}
+    I -- No --> J[Discard Corrupt File<br/>Delete or Move File<br/>Continue Loop]
+    I -- Yes --> K{Created Within Last 24 Hours?}
+
+```
 
 Signed: _Benjamin Ohene-Adu_
