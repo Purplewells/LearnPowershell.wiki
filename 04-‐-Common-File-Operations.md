@@ -36,7 +36,7 @@ Compress-Archive -Path "$source\*" -DestinationPath $zipPath
 ```
 
 ### Practical Exercise
-#### Assignment: The Telleion Data Pipeline
+#### 001 - Assignment: The Telleion Data Pipeline
 Scenario: You have been tasked with automating a nightly data cleanup. The "Source" folder receives raw logs and CSV reports. You must create a script that organises these files, moves them to the "Destination" for the next application to pick up, and creates a backup.
 
 ### Guideline
