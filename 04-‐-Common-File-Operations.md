@@ -84,9 +84,11 @@ Modify your file listing logic. A file is only "Valid" if it meets these three c
 The clue
 "In data quality, we trust no one. We verify the path, we verify the size, and we record the action. A successful script isn't one that just works; it's one that tells you exactly why it didn't work when things go wrong."
 
-## Sketching a solution
+## Sketching Your Thoughts
 
-**Advice** : Whenever you are given a problem to solve, make an effort to sketch or have a mental picture of the potential solution you've thought about. This is a discipline that allows you to be methodical in your approach while putting your thoughts together solve the problem. Having a sketch provides an opportunity to revisit your design decisions pictorially and use it as a communication tool with counterparts or team members. You could use any form of sketching eg pen and paper or any available digital tools.
+**Advice** : 
+
+Whenever you are given a problem to solve, make an effort to sketch or have a mental picture of the potential solution you've thought about. This is a discipline that allows you to be methodical in your approach while putting your thoughts together solve the problem. Having a sketch provides an opportunity to revisit your design decisions pictorially and use it as a communication tool with counterparts or team members. You could use any form of sketching e.g. pen and paper or any available digital tools.
 
 ```mermaid
 flowchart TD
