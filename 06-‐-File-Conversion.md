@@ -17,7 +17,6 @@ $jsonOutputPath = "converted_output.json"
 $csvData | ConvertTo-Json | Set-Content -Path $jsonOutputPath
 Write-Host "CSV data has been converted to JSON and saved to $jsonOutputPath"
 ```
-<img width="952" height="330" alt="image" src="https://github.com/user-attachments/assets/443193c0-0625-4192-be2c-dc92f252fd7f" />
 
 ## 2. Convert CSV to Pipe-Delimited Plain Text
 
