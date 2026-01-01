@@ -1,5 +1,5 @@
 # Overview of Files & Folders 
-Below is a general summary of the role of Files and Folders in Digital Data Management
+Below is a general summary of the role of Files and Folders of a FileSystem
  - Files and folders are essential for organising, storing, and managing digital information.
  - Files hold individual units of data, such as documents, images, or records.
  - Folders group related files, making it easier to locate, access, and manage information.
