@@ -23,7 +23,7 @@ The move command is ideal for a processing queue ( alot of files). Once a file i
 # Move all .log files. This effectively "cleans" the source folder.
 Move-Item -Path "$source\*.log" -Destination $dest -ErrorAction SilentlyContinue
 ```
-* Assignment : Check the reason for usage of ArrorAction, SilentContinue in the above script
+* Assignment: Check the reason for usage of ArrorAction, SilentContinue in the above script
 
 ### 04-003 Archive Operation
 If the destination is for long-term storage, zipping the files saves significant network space and makes transferring the "bundle" faster later.
@@ -53,8 +53,55 @@ with today's date (e.g., Backup_2025-12-29.zip).
 * Step C: Transfer – Move the original .csv and .log files from the Source to the Destination.
 * Step D: Verification – List the files in the Source one last time to confirm it is now empty.
 
+### Guided Code To Challenge 001 - 
+```PowerShell
+# 1. Environment Setup & Fallback Logic
+$source = $source ?? "\\bhxappfs01\InhouseApps\LIVE\Agilence\Ben\Source"
+$dest = $dest ?? "\\bhxappfs01\InhouseApps\LIVE\Agilence\Ben\Destination"
+
+# Create specific archive subfolder path
+$archiveDir = Join-Path -Path $dest -ChildPath "Archive"
+$timestamp = Get-Date -Format "yyyy-MM-dd"
+$zipPath = Join-Path -Path $archiveDir -ChildPath "Backup_$($timestamp).zip"
+
+Write-Host "--- Starting Agilence Data Pipeline ---" -ForegroundColor Cyan
+
+# 2. Step A: Audit (Listing files)
+Write-Host "Step A: Auditing Source Folder..."
+$filesToProcess = Get-ChildItem -Path $source -File -Include *.csv, *.log
+if ($filesToProcess.Count -eq 0) {
+    Write-Host "No files found to process. Exiting." -ForegroundColor Yellow
+    exit
+}
+$filesToProcess | Select-Object Name, Length | Format-Table
+
+# 3. Step B: Archive
+Write-Host "Step B: Creating Backup Archive..." -NoNewline
+if (-not (Test-Path $archiveDir)) { New-Item -Path $archiveDir -ItemType Directory | Out-Null }
+Compress-Archive -Path $filesToProcess.FullName -DestinationPath $zipPath -Force
+Write-Host " [DONE]" -ForegroundColor Green
+
+# 4. Step C: Transfer (Move)
+Write-Host "Step C: Moving files to Destination..." -NoNewline
+Move-Item -Path $filesToProcess.FullName -Destination $dest -Force
+Write-Host " [DONE]" -ForegroundColor Green
+
+# 5. Step D: Verification
+Write-Host "Step D: Verifying Source is empty..."
+$remainingFiles = Get-ChildItem -Path $source -File
+if ($remainingFiles.Count -eq 0) {
+    Write-Host "Verification Success: Source is clear." -ForegroundColor Green
+} else {
+    Write-Warning "Verification Warning: Some files remain in Source."
+}
+
+Write-Host "--- Pipeline Complete ---" -ForegroundColor Cyan
+
+```
+
+
 ## 002 Challenge - The "Clinical Lab Reconciler"
-Scenario: The Akosombo's hospital’s Lab Information System (LIS) drops patient results into a source folder as .csv files. However, the system sometimes drops "Empty" files (0 KB) due to network glitches, or "Old" files that have already been processed.
+Scenario: The Akosombo Hospital’s Lab Information System (LIS) stores patient results in a source folder as .csv files. However, the system sometimes drops "Empty" files (0 KB) due to network glitches or "Old" files that have already been processed.
 
 ### Your Objective: 
 
@@ -82,13 +129,13 @@ Modify your file listing logic. A file is only "Valid" if it meets these three c
 * Discard (Delete) any files that are 0 KB (these are considered "Corrupt Heartbeats").
 
 The clue
-"In data quality, we trust no one. We verify the path, we verify the size, and we record the action. A successful script isn't one that just works; it's one that tells you exactly why it didn't work when things go wrong."
+"In data quality, we trust no one. We verify the path, the size, and the action. A successful script isn't one that just works; it's one that tells you exactly why it didn't work when things go wrong."
 
 ## Sketching Your Thoughts
 
 **Advice** : 
 
-Whenever you are given a problem to solve, make an effort to sketch or have a mental picture of the potential solution you've thought about. This is a discipline that allows you to be methodical in your approach while putting your thoughts together solve the problem. Having a sketch provides an opportunity to revisit your design decisions pictorially and use it as a communication tool with counterparts or team members. You could use any form of sketching e.g. pen and paper or any available digital tools.
+Whenever you are given a problem to solve, make an effort to sketch or have a mental picture of the potential solution you've thought about. This discipline allows you to be methodical in your approach while organising your thoughts to solve the problem. Having a sketch provides an opportunity to revisit your design decisions pictorially and use it as a communication tool with counterparts or team members. You may use any form of sketching, e.g., pen and paper or digital tools.
 
 ```mermaid
 flowchart TD
@@ -104,6 +151,44 @@ flowchart TD
     I -- No --> J[Discard Corrupt File<br/>Delete or Move File<br/>Continue Loop]
     I -- Yes --> K{Created Within Last 24 Hours?}
 
+```
+### Guide to a potential solution
+```PowerShell
+# 1. Initialization & Counters
+$source = $source ?? "\\bhxappfs01\InhouseApps\LIVE\Agilence\Ben\Source"
+$dest   = $dest ?? "\\bhxappfs01\InhouseApps\LIVE\Agilence\Ben\Destination"
+$quarantinePath = Join-Path -Path $dest -ChildPath "Quarantine"
+
+$stats = @{ Processed = 0; Quarantined = 0; Stale = 0 }
+
+# 2. Health Check
+if (-not (Test-Path $source)) {
+    Write-Host "CRITICAL: Source Path Unreachable." -ForegroundColor Red
+    return
+}
+
+# 3. Execution Logic
+$files = Get-ChildItem -Path $source -File -Filter *.csv
+$yesterday = (Get-Date).AddDays(-1)
+
+foreach ($file in $files) {
+    if ($file.Length -eq 0) {
+        Move-Item -Path $file.FullName -Destination $quarantinePath -Force
+        $stats.Quarantined++
+        continue
+    }
+
+    if ($file.CreationTime -ge $yesterday) {
+        Move-Item -Path $file.FullName -Destination $dest -Force
+        $stats.Processed++
+    } else {
+        $stats.Stale++
+    }
+}
+
+# 4. The Architect's Dashboard (Final Summary)
+Write-Host "`n--- RECONCILIATION SUMMARY REPORT ---" -ForegroundColor Cyan
+$stats.GetEnumerator() | Select-Object @{Name="Status";Expression={$_.Key}}, @{Name="Count";Expression={$_.Value}} | Format-Table -AutoSize
 ```
 
 Signed: _Benjamin Ohene-Adu_
