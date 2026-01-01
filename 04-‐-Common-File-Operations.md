@@ -40,16 +40,15 @@ Compress-Archive -Path "$source\*" -DestinationPath $zipPath
 Scenario: You have been tasked with automating a nightly data cleanup. The "Source" folder receives raw logs and CSV reports. You must create a script that organises these files, moves them to the "Destination" for the next application to pick up, and creates a backup.
 
 ### Guideline
-##### Phase 1: Environment Setup
+#### Phase 1: Environment Setup
 * Define the $source and $destination variables using the network paths provided earlier.
-* Implement a fallback so that if the script is run without defined variables, it defaults to a chosen file paths.
+* Implement a fallback so that if the script is run without defined variables, it defaults to a chosen file path.
 
 #### Phase 2: The Scripting Logic
 * Write a single PowerShell script that performs the following steps in order:
-
-* Step A: Audit – List all .csv and .log files currently in the Source. Output their names to the console so an admin can see what is being processed.
-* Step B: Archive – Create a .zip file containing all current files and save it into a subfolder in the Destination called \Archive\. Name the zip file
-with today's date (e.g., Backup_2025-12-29.zip).
+* Step A: Audit – List all .csv and .log files currently in the Source. Output their names to the console so that the processing can be observed.
+* Step B: Archive – Create a .zip file containing all current files and save it into a subfolder in the Destination called \Archive\. Name the  
+          zip file with today's date (e.g., Backup_2025-12-29.zip).
 * Step C: Transfer – Move the original .csv and .log files from the Source to the Destination.
 * Step D: Verification – List the files in the Source one last time to confirm it is now empty.
 
@@ -104,16 +103,13 @@ Write-Host "--- Pipeline Complete ---" -ForegroundColor Cyan
 Scenario: The Akosombo Hospital’s Lab Information System (LIS) stores patient results in a source folder as .csv files. However, the system sometimes drops "Empty" files (0 KB) due to network glitches or "Old" files that have already been processed.
 
 ### Your Objective: 
-
 Build a robust PowerShell "Reconciler" that ensures only valid, non-empty, recent data reaches the clinical team in the Destination.
 
 ### The Technical Requirements and Guidelines
 ##### 1. The "Architecture" Fallback
-
 Ensure your script uses the standard $source and $dest paths but includes a health check: If the source network path is unreachable, the script must stop and display a "Critical: Pharmacy Network Offline" error in red.
 
 ##### 2. The "Quality Gate" (Filtering)
-
 Modify your file listing logic. A file is only "Valid" if it meets these three criteria:
  * Extension: Must be .csv.
  * Integrity: Must be greater than 0 KB (no empty files)
@@ -131,7 +127,7 @@ Modify your file listing logic. A file is only "Valid" if it meets these three c
 The clue
 "In data quality, we trust no one. We verify the path, the size, and the action. A successful script isn't one that just works; it's one that tells you exactly why it didn't work when things go wrong."
 
-## Sketching Your Thoughts
+### Sketching Your Thoughts
 
 **Advice** : 
 
@@ -140,7 +136,6 @@ Whenever you are given a problem to solve, make an effort to sketch or have a me
 ```mermaid
 flowchart TD
     A[Start Script] --> B[Initialize Paths<br/>Source, Destination and <br/> Log File]
-
     B --> C{Source Path Exists?}
     C -- No --> D[CRITICAL Error<br/>Write-Host Red<br/>Terminate Script]
     C -- Yes --> E[Define Yesterday<br/>Now - 1 Day]
@@ -150,7 +145,6 @@ flowchart TD
     H --> I{Is File Size > 0?}
     I -- No --> J[Discard Corrupt File<br/>Delete or Move File<br/>Continue Loop]
     I -- Yes --> K{Created Within Last 24 Hours?}
-
 ```
 ### Guide to a potential solution
 ```PowerShell
