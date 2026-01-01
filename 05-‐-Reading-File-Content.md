@@ -1,6 +1,6 @@
 # PowerShell File Reading Examples
 
-This document presents various methods for reading files in PowerShell, highlighting the advantages and disadvantages of each approach. These examples are helpful for my students' understanding of these concepts.
+This document presents various methods for reading files in PowerShell, highlighting the advantages and disadvantages of each approach. These examples help understand these concepts.
 
 ## 1. Reading Files Using Absolute Path
 
@@ -32,12 +32,10 @@ if (Test-Path $filePath) {
 - Not flexible: If you move the script or the data file, you must update the hardcoded path.
 - Not environment-agnostic: Won’t work well across dev, test, and prod environments with different directory layouts.
 
----
-
 ## 2. Using Relative Path from Script Location
 
 ```powershell
-# Specify the folder and file name using relative path
+# Specify the folder and file name using a relative path
 $folderPath = Join-Path $PSScriptRoot "..\FileStorage"
 $fileName = "UCLA_MATERNAL_PATIENTS_20251214_v1.csv"
 $filePath = Join-Path $folderPath $fileName
@@ -60,8 +58,6 @@ if (Test-Path $filePath) {
 **Summary:**
 Relative paths make scripts easier to share, maintain, and run in different environments.
 
----
-
 ## 3. Error Handling Example with Relative Path
 
 ```powershell
@@ -79,14 +75,10 @@ if (Test-Path $filePath) {
 **Note:**
 - `$PSScriptRoot` is only set when running a script file. If you run these lines directly in the PowerShell console, `$PSScriptRoot` will be empty, which will cause errors. Always run scripts that use `$PSScriptRoot` from a `.ps1` file.
 
----
-
 ## Teaching Tips
 - Demonstrate both absolute and relative path approaches.
 - Emphasise the importance of portability and collaboration.
 - Show how to use `$PSScriptRoot` for robust script design.
 - Discuss error handling for missing files.
 
----
-
-Feel free to copy, modify, and use these examples in your own PowerShell learning journey! Nevertheless, I think you should type the code yourself. It's essential to make the mistakes, typos, and syntax errors now. Formulates the art of fixing code issues, a valuable skill.
+Feel free to use these examples in your own PowerShell learning journey! Nevertheless, you should type the code yourself. It's essential to make the mistakes, typos, and syntax errors now. Formulates the art of fixing code issues, a valuable skill.
