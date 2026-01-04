@@ -337,5 +337,6 @@ PowerShell functions can be used for calculations, filtering, file and system op
 Could you try to solve each challenge in order and test your functions using the techniques described in this guide? Good luck and happy scripting!
 
 Signed
+
 _Benjamin Ohene-Adu_
 
