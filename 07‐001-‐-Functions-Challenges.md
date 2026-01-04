@@ -1,25 +1,23 @@
 Use these additional challenges to further strengthen your PowerShell skills. Try to implement, test, and improve each function as you progress!
 
----
 
-### Challenge: The Patient Sanitizer (Input Validation)
+### Challenge: The Patient Sanitiser (Input Validation)
 **Scenario:**
 You receive a raw CSV of new patient registrations. Some entries have inconsistent casing or extra spaces. 
 
-**Goal:** Create a function called Invoke-PatientDataSanitizer.
+**Goal:** Create a function called Invoke-PatientDataSanitiser.
 
 **Requirements:**
 - Accept a string for FirstName and LastName.
 - Accept a string for PatientID that must follow the format PT- followed by 5 digits (e.g., PT-12345). Use a ValidatePattern attribute.
-- The function should return a PSCustomObject where the names are properly capitalized (Title Case) and whitespace is trimmed.
+- The function should return a PSCustomObject where the names are properly capitalised (Title Case), and whitespace is trimmed.
 - **Bonus:** Add a "DateOfBirth" parameter that validates the date is not in the future.
 
----
 
-### Solution: Invoke-PatientDataSanitizer
+### Solution: Invoke-PatientDataSanitiser
 
 ```powershell
-function Invoke-PatientDataSanitizer {
+function Invoke-PatientDataSanitiser {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
@@ -51,7 +49,7 @@ function Invoke-PatientDataSanitizer {
 
 **Usage Example:**
 ```powershell
-Invoke-PatientDataSanitizer -FirstName '  jOhn  ' -LastName '  doE  ' -PatientID 'PT-12345' -DateOfBirth '2000-05-10'
+Invoke-PatientDataSanitiser -FirstName '  jOhn  ' -LastName '  doE  ' -PatientID 'PT-12345' -DateOfBirth '2000-05-10'
 ```
 
 **Output:**
@@ -64,7 +62,7 @@ DateOfBirth : 5/10/2000 12:00:00 AM
 
 ### Challenge: The BMI Calculator (Logic & Pipeline)
 **Scenario:**
-A clinic needs a tool to quickly categorise patients based on their vitals.
+A clinic needs a tool to categorise patients based on their vital signs quickly.
 
 **Goal:** Create a function called Get-PatientBMIStatus.
 
@@ -126,7 +124,7 @@ $patients | Get-PatientBMIStatus
 
 **Sample Output:**
 ```
-WeightKg HeightCm BMI  Status      
+Weight (kg) Height (cm) BMI  Status      
 -------- -------- ---- ----------- 
 50       160      19.5 Normal      
 68       170      23.5 Normal      
