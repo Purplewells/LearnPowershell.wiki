@@ -66,9 +66,39 @@ function Get-Square {
     param([int]$Number)
     $Number * $Number
 }
-
 Get-Square -Number 5  # Outputs: 25
 ```
+I will add more explanation to the different parts of this function to help you better understand.
+
+Think of a function like a medical prescription: it has a name, it takes specific "ingredients" (inputs), and it produces a result.
+
+Here is the breakdown of each part:
+
+#### 1. The Keyword: function
+This tells PowerShell, "I am about to define a reusable block of code." It loads the logic into memory so you can call it later by name, just like you would call Get-Service or Stop-Process.
+
+#### 2. The Name: Get-Square
+Following the Verb-Noun naming convention (standard in PowerShell) makes your code professional.
+
+Verb: Get (what is it doing?)
+
+Noun: Square (what is it acting upon?)
+
+#### 3. The Parameters: param([int]$Number)
+This is the "Input" section.
+
+param(...): This block defines what information the function needs to work.
+
+[int]: This is a Type Constraint. It forces the input to be an integer (a whole number). If someone tries to pass a word like "Hello" to PowerShell, it will throw an error immediately.
+
+$Number: This is the variable name that holds the input value inside the function.
+
+#### 4. The Script Block: { ... }
+Everything inside the curly braces is the "work" the function performs.
+
+$Number * $Number: This is the logic. In PowerShell, the result of the last line executed is automatically "returned" (sent back to the user).
+
+
 ## Section 05 - Example from This Project: Get-ProviderIdFromFilename
 
 This function extracts the provider ID from a filename, following the project's naming convention.
@@ -295,7 +325,7 @@ PowerShell functions can be used for calculations, filtering, file and system op
    - Write a function that takes a folder path and returns the total size (in bytes) of all files in that folder and its subfolders.
 
 8. **Filename Parser**
-   - Write a function that accepts a filename in the format [ProviderID]_[Type]_[Date].ext and returns an object with ProviderID, Type, and Date properties.
+   - Write a function that accepts a filename in the format [ProviderID]_[Type]_[Date].ext and returns an object with ProviderID, Type, and Date properties. (You can utilise sample files provided in this repository)
 
 ### Expert
 9. **Process Killer with Report**
@@ -304,7 +334,8 @@ PowerShell functions can be used for calculations, filtering, file and system op
 10. **Recursive Log Error Counter**
     - Write a function that recursively searches a folder for all .log files, reads each, and returns the total number of lines containing the word "error" (case-insensitive).
 
----
+Could you try to solve each challenge in order and test your functions using the techniques described in this guide? Good luck and happy scripting!
 
-Try to solve each challenge in order, and test your functions using the techniques described in this guide. Good luck and happy scripting!
+Signed
+_Benjamin Ohene-Adu_
 
