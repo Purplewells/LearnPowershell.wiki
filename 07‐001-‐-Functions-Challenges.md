@@ -1,7 +1,7 @@
 Use these additional challenges to further strengthen your PowerShell skills. Try to implement, test, and improve each function as you progress!
 
 
-### Challenge: The Patient Sanitiser (Input Validation)
+### 01-Challenge: The Patient Sanitiser (Input Validation)
 **Scenario:**
 You receive a raw CSV of new patient registrations. Some entries have inconsistent casing or extra spaces. 
 
@@ -60,7 +60,7 @@ PatientID   : PT-12345
 DateOfBirth : 5/10/2000 12:00:00 AM
 ```
 
-### Challenge: The BMI Calculator (Logic & Pipeline)
+### 02-Challenge: The BMI Calculator (Logic & Pipeline)
 **Scenario:**
 A clinic needs a tool to categorise patients based on their vital signs quickly.
 
@@ -75,6 +75,8 @@ A clinic needs a tool to categorise patients based on their vital signs quickly.
 
 ### Solution: Get-PatientBMIStatus
 I've included a guided solution to the challenge below. You can explore other routes. But if you are facing a difficult situation, you can use this as a basis. You might find techniques you haven't encountered yet. Do not worry, as there are ways to introduce them to you.
+
+This solution demonstrates the Pipeline. Notice the ValueFromPipelineByPropertyName attribute; this allows you to pipe an object (like a row from a CSV) directly into the function.
 
 ```powershell
 function Get-PatientBMIStatus {
@@ -130,4 +132,62 @@ Weight (kg) Height (cm) BMI  Status
 68       170      23.5 Normal      
 85       175      27.8 Overweight  
 110      165      40.4 Obese       
+```
+
+
+### 04-Challenge: The Audit Logger (Error Handling & IO)
+**Scenario:**
+You need to log access to sensitive patient records. If a log file doesn't exist, the function should handle it gracefully.
+
+**Goal:** Create a function called Write-PatientAccessLog.
+
+**Requirements:**
+- Parameters for Username, PatientID, and AccessType (e.g., View, Edit, Delete).
+- Use a try/catch block to attempt to append this data to a .csv or .log file.
+- If the directory for the log doesn't exist, the catch block should create it automatically.
+- The log entry must include a timestamp using Get-Date.
+
+
+### Guided Solution: Write-PatientAccessLog
+This challenge introduces Error Handling (try/catch). This ensures that if the server is down or a file is locked, your script doesn't just "crash"—it handles the situation gracefully.
+
+```powershell
+function Write-PatientAccessLog {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)]
+        [string]$Username,
+
+        [Parameter(Mandatory)]
+        [string]$PatientID,
+
+        [Parameter(Mandatory)]
+        [ValidateSet('View','Edit','Delete')]
+        [string]$AccessType,
+
+        [string]$LogPath = "$PSScriptRoot\Logs\PatientAccess.log"
+    )
+    $timestamp = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
+    $logEntry = "$timestamp,$Username,$PatientID,$AccessType"
+    try {
+        Add-Content -Path $LogPath -Value $logEntry -ErrorAction Stop
+    } catch {
+        $dir = Split-Path $LogPath -Parent
+        if (-not (Test-Path $dir)) {
+            New-Item -Path $dir -ItemType Directory -Force | Out-Null
+        }
+        Add-Content -Path $LogPath -Value $logEntry
+    }
+}
+```
+
+**Usage Example:**
+```powershell
+Write-PatientAccessLog -Username 'alice' -PatientID 'PT-12345' -AccessType 'View'
+```
+
+**Result:**
+A log entry like this will be appended to the log file (and the directory will be created if needed):
+```
+2026-01-04 14:30:00,alice,PT-12345,View
 ```
