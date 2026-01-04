@@ -256,3 +256,55 @@ Divide-Safely -Numerator 10 -Denominator 0  # Output: Error: Division by zero
 
 **Summary:**
 PowerShell functions can be used for calculations, filtering, file and system operations, error handling, and much more. They make your scripts modular, reusable, and easier to maintain.
+
+
+**Summary:**
+PowerShell functions can be used for calculations, filtering, file and system operations, error handling, and much more. They make your scripts modular, reusable, and easier to maintain.
+
+---
+
+## Section 10 - Scenario-Based Challenge Exercises
+
+### Beginner
+1. **Square a Number**
+   - Write a function that takes an integer and returns its square.
+   - Example: Input: 4 → Output: 16
+
+2. **Personalized Greeting**
+   - Write a function that takes a name and returns "Hello, <name>!"
+   - Example: Input: "Sam" → Output: "Hello, Sam!"
+
+### Intermediate
+3. **Filter Odd Numbers**
+   - Write a function that takes an array of numbers and returns only the odd numbers.
+   - Example: Input: 1,2,3,4 → Output: 1,3
+
+4. **Count Lines in a File**
+   - Write a function that takes a file path and returns the number of lines in the file.
+
+5. **Leap Year Checker**
+   - Write a function that checks if a given year is a leap year.
+   - Example: Input: 2024 → Output: $true
+
+### Advanced
+6. **CSV Row Filter**
+   - Write a function that reads a CSV file and returns all rows where a specified column matches a given value.
+   - Example: Input: file, column="Status", value="Active"
+
+7. **Folder Size Calculator**
+   - Write a function that takes a folder path and returns the total size (in bytes) of all files in that folder and its subfolders.
+
+8. **Filename Parser**
+   - Write a function that accepts a filename in the format [ProviderID]_[Type]_[Date].ext and returns an object with ProviderID, Type, and Date properties.
+
+### Expert
+9. **Process Killer with Report**
+   - Write a function that takes a list of process names, kills all matching processes, and returns a report of which were killed and which were not found.
+
+10. **Recursive Log Error Counter**
+    - Write a function that recursively searches a folder for all .log files, reads each, and returns the total number of lines containing the word "error" (case-insensitive).
+
+---
+
+Try to solve each challenge in order, and test your functions using the techniques described in this guide. Good luck and happy scripting!
+
