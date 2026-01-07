@@ -1,17 +1,17 @@
-## Welcome to the TeachPowershell wiki!
+## Welcome to the LearnPowershell wiki!
 
-Welcome to the **TeachPowerShell Wiki**, a practical guide to understanding PowerShell the way it was meant to be learned: step by step, with purpose.
+Welcome to the **LearnPowerShell Wiki**, a practical guide to understanding PowerShell the way it was meant to be learned: step by step, with purpose.
 
-This wiki is built for learners who value solid foundations before clever shortcuts. PowerShell has a long and proven lineage in system administration and automation, and here we approach it with respect for those roots while preparing you for modern, real-world use. Concepts are explained clearly, commands are broken down carefully, and examples focus on tasks you will actually encounter in day-to-day work.
+This wiki is built for learners who value solid foundations. PowerShell has a long and proven lineage in system administration and automation, and here we approach it with respect for those roots while preparing you for modern, real-world use. Concepts are explained in a concise clear manner, commands are broken down carefully, and examples focus on tasks you will actually encounter in day-to-day work.
 
-Whether you are just starting or refining your existing skills, this space is designed to help you think in PowerShell, not just type commands. Expect plain technical explanations, consistent terminology, and scripts that favour readability, reliability, and good practice over unnecessary complexity.
+Whether you are just starting or refining your existing skills, this space is designed to help you think in PowerShell, not just type commands. We provided technical explanations, consistent terminology, and scripts that favour readability, reliability, and good practice over unnecessary complexity.
 
-## Part 01
-Guided lessons in **TeachPowerShell** should be approached deliberately and in a structured manner, much like a traditional technical apprenticeship. PowerShell rewards patience, repetition, and respect for fundamentals.
+## Part 01 Guided Lessons
+Guided lessons in **LearnPowerShell** should be approached deliberately in a structured manner. PowerShell rewards patience, repetition, and respect for fundamentals.
 
-### 1. Progress Linearly — Do Not Skip Ahead
+### 1. Linear Progression - Do Not Skip Ahead
 
-Each lesson is designed to build on the previous one. Concepts such as providers, objects, and the pipeline are cumulative. Skipping ahead may allow you to run commands, but it will weaken your understanding of *why* they work. Please just treat the lessons as a sequence, not a menu.
+Each lesson is designed to build on a previous one. Concepts such as providers, objects, and the pipeline are cumulative. Skipping ahead may allow you to run commands, but it will weaken your understanding of *why* they do or do not work. Please just treat the lessons as a sequence, not a menu.
 
 ### 2. Read First, Then Execute
 
@@ -31,7 +31,7 @@ Avoid copy-and-paste whenever possible. Typing commands:
 * Forces you to notice parameters and syntax
 * Reduces careless mistakes
 
-PowerShell was designed to be discoverable; learning to type and explore commands reinforces that design.
+PowerShell is designed to be discoverable; learning to type and explore commands reinforces that design.
 
 ### 4. Observe Objects, Not Just Output
 
