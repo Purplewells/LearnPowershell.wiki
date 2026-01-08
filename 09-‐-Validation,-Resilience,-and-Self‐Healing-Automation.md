@@ -27,7 +27,6 @@ All of them fail.
 
 -- Never trust external input
 -- Validation is not optional.
----
 
 ## Validating JSON Configuration
 
@@ -47,7 +46,7 @@ foreach ($prop in $requiredProperties) {
         throw "Missing property: $prop"
     }
 }
-
+```
 Fail early. Fail clearly.
 
 ## Type Validation
@@ -60,8 +59,6 @@ if ($serviceConfig.Enabled -isnot [bool]) {
 
 Do not assume correct types.
 
----
-
 ## Safe Defaults Pattern
 
 ```powershell
@@ -69,8 +66,6 @@ $restartAllowed = $serviceConfig.RestartIfStopped ?? $false
 ```
 
 Defaults prevent catastrophic behavior.
-
----
 
 ## Idempotency: Safe to Run Multiple Times
 
@@ -86,8 +81,6 @@ if ($service.Status -ne "Running") {
 
 Never blindly execute actions.
 
----
-
 ## State-Based Execution
 
 ```powershell
@@ -98,8 +91,6 @@ if ((Get-Service IIS).Status -eq "Running") {
 ```
 
 State always comes before action.
-
----
 
 ## Retry with Limits
 
@@ -123,7 +114,6 @@ for ($i = 1; $i -le $maxRetries; $i++) {
 
 Retries must have boundaries.
 
----
 
 ## Self-Healing Pattern
 
@@ -195,7 +185,6 @@ if (-not $config.AllowAutoRemediation) {
 
 Default behavior should be conservative.
 
----
 
 ## Validation Pipeline Pattern
 
@@ -206,7 +195,6 @@ Default behavior should be conservative.
 5. Execute decisions
 6. Verify outcome
 
----
 
 ## Common Failure Patterns
 
@@ -216,7 +204,6 @@ Default behavior should be conservative.
 * Blind execution
 * Overconfidence in external systems
 
----
 
 ## Design Principles
 
@@ -226,7 +213,6 @@ Default behavior should be conservative.
 * Logs over guesswork
 * Stability over cleverness
 
----
 
 ## Key Takeaways
 
@@ -235,7 +221,6 @@ Default behavior should be conservative.
 * Self-healing requires restraint
 * Automation must be predictable
 
----
 
 ## Course Summary
 
@@ -247,14 +232,11 @@ You now have a complete decision-driven automation model:
 * Module 7: API-driven decisions
 * Module 8: Validation and self-healing
 
----
-
 ## Final Thought
 
 > Automation succeeds not when it acts —
 > but when it knows when **not** to act.
 
----
 
 ## Next Steps
 
