@@ -1,4 +1,4 @@
-# Decision-Making Constructs: From Simple Conditions to Controlled Logic
+# Decision-Making Constructs: Conditions to Controlled Logic
 
 In this course it is intended to take you from a basic understanding of PowerShell scripts to building intelligent, responsive automation. In PowerShell, decision-making is the "brain" of your script, allowing it to react differently based on the data it encounters.
 
