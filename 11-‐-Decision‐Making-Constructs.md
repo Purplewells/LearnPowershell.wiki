@@ -74,3 +74,106 @@ else {
 }
 
 ```
+
+Practical Example: Checking Service Status
+Imagine you are writing a script to ensure a specific service (like Print Spooler) is running.
+
+```PowerShell
+$serviceName = "Spooler"
+$service = Get-Service -Name $serviceName
+
+if ($service.Status -eq 'Running') {
+    Write-Host "The $serviceName service is already healthy." -ForegroundColor Green
+} elseif ($service.Status -eq 'Stopped') {
+    Write-Warning "The $serviceName service is stopped. Attempting to start..."
+    Start-Service -Name $serviceName
+} else {
+    Write-Error "The $serviceName service is in an unknown state."
+}
+
+```
+
+### 2.1.4 Comparison Operators
+In PowerShell, we don’t use symbols like == or >. Instead, we use hyphenated operators.
+| Operator | Description      | Example              |
+|---------:|------------------|----------------------|
+| `-eq`    | Equals           | `$x -eq 10`          |
+| `-ne`    | Not Equals       | `$x -ne 10`          |
+| `-gt`    | Greater Than     | `$age -gt 18`        |
+| `-lt`    | Less Than        | `$count -lt 5`       |
+| `-like`  | Wildcard match   | `$name -like "S*"`   |
+
+##### Notes
+
+- PowerShell intentionally avoids symbolic operators (==, !=) in favour of readable, English-style operators
+- This design improves script clarity and long-term maintainability—especially in automation and ops scripts
+
+```PowerShell
+$files = Get-ChildItem "C:\Logs"
+
+foreach ($file in $files) {
+    Write-Host "Processing $($file.Name)"
+}
+```
+
+### Section 2.1.5: The if Statement
+Purpose: Use if when evaluating a single, clear condition.
+```
+if (Test-Path "C:\Logs\app.log") {
+    Write-Host "Log file exists"
+}
+```
+
+### Section 3: if / else
+Purpose: Handles binary outcomes: success or failure, exists or missing.
+
+##### Example
+```PowerShell
+if (Test-Path "C:\Data") {
+    Write-Host "Data folder found"
+} else {
+    Write-Host "Data folder missing"
+}
+
+```
+### Section 4: elseif Chains
+Purpose:
+Evaluates multiple related conditions in order. Using the elseif construct allows a dev to chain multiple conditions in order
+
+Example
+```PowerShell
+$service = Get-Service -Name "Spooler"
+
+if ($service.Status -eq "Running") {
+    Write-Host "Service is running"
+}
+elseif ($service.Status -eq "Stopped") {
+    Write-Host "Service is stopped"
+}
+else {
+    Write-Host "Service is changing state"
+}
+```
+```Powershell
+if ((Test-Path "C:\Data") -and ($env:USERNAME -ne "Guest")) {
+    Write-Host "Access granted"
+}
+```
+
+## Section 4: The switch Statement: Efficient Branching
+
+If you find yourself writing five or more elseif statements, use a switch. It’s cleaner, faster, and more readable when checking a single variable against many potential values.
+
+Practical Example: Menu Systems or Log Parsing
+Let's categorise a server's health based on an error code.
+```PowerShell
+$errorCode = 404
+
+switch ($errorCode) {
+    200 { "Success: Resource found." }
+    401 { "Error: Unauthorized access." }
+    404 { "Error: Resource not found." }
+    500 { "Error: Internal Server Error." }
+    Default { "Unknown Status Code." }
+}
+```
