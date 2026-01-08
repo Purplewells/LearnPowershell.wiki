@@ -21,14 +21,17 @@ JSON (JavaScript Object Notation) is a lightweight text format for storing and t
 Keys and Strings must be wrapped in double quotes.
 
 ## 2. JSON vs. PowerShell: The "Translation"
-PowerShell cannot natively "read" a JSON string to perform logic. If you import a JSON file without converting it, PowerShell just sees one long, useless string of text.
+PowerShell cannot natively "read" a JSON string to perform logic. If you import a JSON file without converting it, PowerShell simply sees a single, unusable string of text.
 
 To make the data actionable, we use the ConvertFrom-Json cmdlet. This transforms the text into a PSCustomObject, allowing you to use dot notation (e.g., $Data.Name) to access information.
 
 Feature	JSON Syntax	PowerShell Object Syntax
-Structure	{"Status": "Active"}	$Object.Status
-List/Array	["A", "B", "C"]	$Object[0]
-Nested Data	{"User": {"ID": 1}}	$Object.User.ID
+| Feature        | JSON Syntax                | PowerShell Object Syntax | Result / Accessed Value |
+|---------------|----------------------------|--------------------------|-------------------------|
+| Simple Field  | `{ "Status": "Active" }`   | `$Object.Status`         | `Active`                |
+| List / Array  | `[ "A", "B", "C" ]`        | `$Object[0]`             | `A`                     |
+| Nested Data   | `{ "User": { "ID": 1 } }`  | `$Object.User.ID`        | `1`                     |
+
 
 ## 3. Deep Dive: The Transformation Process
 When you run ConvertFrom-Json, PowerShell looks at every "Key" in your JSON and turns it into a Property.
