@@ -1,5 +1,3 @@
-# Module 8: Validation, Resilience, and Self-Healing Automation in PowerShell
-
 ## Overview
 
 As automation matures, correctness becomes more important than speed.  
@@ -10,7 +8,7 @@ This module brings everything together by focusing on:
 - Validation of external data
 - Defensive execution
 - Idempotency
-- Self-healing behavior
+- Self-healing behaviour
 
 The goal is **boring, predictable automation** that survives real-world conditions.
 
