@@ -177,3 +177,34 @@ switch ($errorCode) {
     Default { "Unknown Status Code." }
 }
 ```
+
+### 4.1.1 Advanced Switch: Using Wildcards
+The switch statement is incredibly powerful because it can handle patterns, not just exact values.
+> Example
+```PowerShell
+$fileName = "Daily_Backup_2023.zip"
+
+switch -wildcard ($fileName) {
+    "*.zip"  { "This is a compressed archive." }
+    "*.txt"  { "This is a plain text file." }
+    "Daily*" { "This is a scheduled daily task file." }
+}
+```
+
+### 4.1.2 Logical Operators (Combining Decisions)
+Sometimes a decision depends on more than one factor. We use logical operators to join conditions.
+
+* -and: Both conditions must be True.
+* -or: At least one condition must be True.
+* -not (or ! ): Reverses the logic (True becomes False).
+
+#### Practical Example: Disk Space Alert
+```PowerShell
+$disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+$freeSpaceGB = $disk.FreeSpace / 1GB
+
+# Logic: Alert if space is low AND it's a production server
+if ($freeSpaceGB -lt 10 -and $env:COMPUTERNAME -like "PROD*") {
+    Send-MailMessage -Subject "Critical Disk Space on $env:COMPUTERNAME" -Body "Only $freeSpaceGB GB left!"
+}
+```
