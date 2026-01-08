@@ -1,5 +1,4 @@
-## Data-Driven Automation with PowerShell
-Module 1: The Anatomy of JSON and PowerShell Objects
+# The Anatomy of JSON and PowerShell Objects
 Before writing scripts, you need to understand how PowerShell "sees" external data. PowerShell doesn't work with raw text; it converts JSON into PSCustomObjects.
 
 * Key Concepts: JSON syntax vs. PowerShell Hash tables.
