@@ -1,20 +1,20 @@
 ## Overview
 
-As automation matures, correctness becomes more important than speed.  
-Production PowerShell scripts must assume **bad input, partial failure, and unexpected state**.
+As automation matures, correctness becomes more important than speed. PowerShell scripts must assume **bad input, partial failure, and unexpected state**.
 
 This module brings everything together by focusing on:
 
-- Validation of external data
+- Validation of data input (including external data)
 - Defensive execution
-- Idempotency
+- Idempotency ( safe scripting )
 - Self-healing behaviour
 
-The goal is **boring, predictable automation** that survives real-world conditions.
+The goal is writing predictable **automation** that survives real-world conditions.
 
 
 ## Why Validation Matters
-```
+
+```PowerShell
 External data comes from:
 - Humans
 - Files
@@ -26,7 +26,7 @@ All of them fail.
 -- Never trust external input
 -- Validation is not optional.
 
-## Validating JSON Configuration
+### Validating JSON Configuration
 
 ```powershell
 if (-not $config.Services) {
@@ -35,8 +35,9 @@ if (-not $config.Services) {
 ```
 
 ## Validating Required Properties
+Fail early. Fail clearly.
 
-```powershell
+```Powershell
 $requiredProperties = "Enabled", "RestartIfStopped"
 
 foreach ($prop in $requiredProperties) {
@@ -44,10 +45,11 @@ foreach ($prop in $requiredProperties) {
         throw "Missing property: $prop"
     }
 }
-```
-Fail early. Fail clearly.
 
-## Type Validation
+```
+
+
+### Type Validation
 
 ```powershell
 if ($serviceConfig.Enabled -isnot [bool]) {
@@ -57,7 +59,7 @@ if ($serviceConfig.Enabled -isnot [bool]) {
 
 Do not assume correct types.
 
-## Safe Defaults Pattern
+### Safe Defaults Pattern
 
 ```powershell
 $restartAllowed = $serviceConfig.RestartIfStopped ?? $false
@@ -81,6 +83,7 @@ Never blindly execute actions.
 
 ## State-Based Execution
 
+State always comes before action.
 ```powershell
 if ((Get-Service IIS).Status -eq "Running") {
     Write-Host "IIS already running"
@@ -88,9 +91,9 @@ if ((Get-Service IIS).Status -eq "Running") {
 }
 ```
 
-State always comes before action.
-
 ## Retry with Limits
+
+Retries must have boundaries.
 
 ```powershell
 $maxRetries = 3
@@ -110,12 +113,10 @@ for ($i = 1; $i -le $maxRetries; $i++) {
 }
 ```
 
-Retries must have boundaries.
-
-
 ## Self-Healing Pattern
 
 Self-healing scripts detect failure, attempt remediation, and escalate if needed.
+This is remediation — not panic.
 
 ```powershell
 if ((Get-Service IIS).Status -ne "Running") {
@@ -123,11 +124,9 @@ if ((Get-Service IIS).Status -ne "Running") {
 }
 ```
 
-This is remediation — not panic.
-
----
-
 ## Escalation Strategy
+
+Automation must know when to stop.
 
 ```powershell
 try {
@@ -142,11 +141,9 @@ catch {
 }
 ```
 
-Automation must know when to stop.
-
----
 
 ## Health Checks as First-Class Citizens
+* Health checks should be reusable.
 
 ```powershell
 function Test-ServiceHealth {
@@ -157,20 +154,16 @@ function Test-ServiceHealth {
 }
 ```
 
-Health checks should be reusable.
-
----
 
 ## Observability and Logging
+
+If it is not logged, it did not happen.
 
 ```powershell
 $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 Add-Content "automation.log" "$timestamp - IIS restarted"
 ```
 
-If it is not logged, it did not happen.
-
----
 
 ## Fail Closed, Not Open
 
