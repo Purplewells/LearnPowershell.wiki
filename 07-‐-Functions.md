@@ -1,4 +1,4 @@
-# PowerShell Functions: A Beginner's Guide
+# PowerShell Functions
 
 ## Section 01 - What Are PowerShell Functions?
 
@@ -69,7 +69,6 @@ function Get-Square {
 Get-Square -Number 5  # Outputs: 25
 ```
 I will add more explanation to the different parts of this function to help you better understand.
-
 Think of a function like a medical prescription: it has a name, it takes specific "ingredients" (inputs), and it produces a result.
 
 Here is the breakdown of each part:
