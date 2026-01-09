@@ -1,7 +1,6 @@
-# PowerShell Control Flow – Advanced Topics  
-*Looping Constructs, State Machines, and Self-Healing Scripts*
+# *Looping Constructs, State Machines, and Self-Healing Scripts*
 
-This section continues naturally from **Decision-Making Constructs** and focuses on **controlled repetition, state awareness, and resilient automation**—hallmarks of production-grade PowerShell.
+This section continues naturally from **Decision-Making Constructs** and focuses on **controlled repetition, state awareness, and resilient automation**, hallmarks of production-grade PowerShell.
 
 
 ## Part 1: Looping Constructs in PowerShell
