@@ -1,8 +1,8 @@
-# PowerShell: Converting CSV to JSON and Pipe-Delimited Text
+# Converting Files With PowerShell
 
-This lesson demonstrates how to use PowerShell to read a CSV file and convert its contents to both JSON and pipe-delimited plain-text formats. These examples are helpful for data transformation, reporting, and interoperability.
+This lesson demonstrates how to use PowerShell to read a file and convert its contents to other formats. This tutorial is helpful for data transformation, reporting, and interoperability.
 
-## 1. Convert CSV to JSON
+## 1. Convert CSV file format to JSON file format
 
 ```powershell
 # Path to the input CSV file
@@ -18,7 +18,7 @@ $csvData | ConvertTo-Json | Set-Content -Path $jsonOutputPath
 Write-Host "CSV data has been converted to JSON and saved to $jsonOutputPath"
 ```
 
-## 2. Convert CSV to Pipe-Delimited Plain Text
+## 2. Convert CSV file format to Pipe-Delimited Plain Text file format
 
 ```powershell
 # Path to the input CSV file
@@ -38,7 +38,7 @@ Write-Host "CSV data has been converted to plain text (pipe-delimited) and saved
 Write-Host "Quotes removed from the pipe-delimited text file at $txtOutputPath"
 ```
 
-## 3. Convert JSON to CSV and Tab-Separated Text
+## 3. Convert JSON file format to CSV Tab-Separated Text file format
 
 ```powershell
 # Path to the input JSON file
