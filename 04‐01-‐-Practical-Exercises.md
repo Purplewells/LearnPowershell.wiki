@@ -1,5 +1,5 @@
-## 001 Challenge - The Telleion Data Pipeline
-Scenario: You have been tasked with automating a nightly data cleanup. The "Source" folder receives raw logs and CSV reports. You must create a script that organises these files, moves them to the "Destination" for the next application to pick up, and creates a backup.
+## 001 The Telleion Data Pipeline Challenge
+Scenario: You have been tasked with automating a nightly data clean-up. The "Source" folder receives raw logs and CSV reports. You must create a script that organises these files, moves them to the "Destination" for the next application to pick up, and creates a backup.
 
 ### Guideline
 #### Phase 1: Environment Setup
