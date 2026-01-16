@@ -66,7 +66,7 @@ foreach ($File in $Files) {
     Write-Host "Renamed $($File.Name) to $NewName" -ForegroundColor Cyan
 }
 
-``
+```
 **Why this works:** We use $File.FullName to give PowerShell the exact path and $File.Name to build the new string. The foreach loop ensures that even if there are 5,000 files, the script handles them one by one without getting lost.
 
 ### "Self-Healing" Services
