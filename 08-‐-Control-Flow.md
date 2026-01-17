@@ -23,8 +23,11 @@ Use `foreach` to process **each object in a collection**.
 foreach ($item in $collection) {
     # process item
 }
+```
 
 Example: Processing Files
+
+```PowerShell
 $files = Get-ChildItem "C:\Logs"
 
 foreach ($file in $files) {
