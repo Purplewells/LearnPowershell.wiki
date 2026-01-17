@@ -1,4 +1,4 @@
-# *Looping Constructs, State Machines, and Self-Healing Scripts*
+# *Looping Constructs and Self-Healing Scripts*
 
 This section continues naturally from **Decision-Making Constructs** and focuses on **controlled repetition, state awareness, and resilient automation**, hallmarks of production-grade PowerShell.
 
